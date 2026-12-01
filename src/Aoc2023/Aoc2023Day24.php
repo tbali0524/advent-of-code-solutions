@@ -144,6 +144,7 @@ final class Aoc2023Day24 extends SolutionBase
                             }
                             $t = intdiv(abs($h->p[0] - $rock->p[0]), abs($rock->v[0] - $h->v[0]));
                             if (
+                                // @phpstan-ignore smaller.alwaysFalse
                                 ($t < 0)
                                 or ($rock->p[0] + $t * $rock->v[0] != $h->p[0] + $t * $h->v[0])
                                 or ($rock->p[1] + $t * $rock->v[1] != $h->p[1] + $t * $h->v[1])

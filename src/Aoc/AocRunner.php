@@ -16,13 +16,13 @@ final class AocRunner
     /** @var int */
     public const MIN_YEAR = 2015;
     /** @var int */
-    public const MAX_YEAR = 2025;
+    public const MAX_YEAR = 2026;
     /** @var int */
     public const MIN_DAYS = 1;
     /** @var int */
     public const MAX_DAYS = 25;
     /** @var int */
-    public const MAX_DAYS_2025 = 12;
+    public const MAX_DAYS_FROM_2025 = 12;
 
     /**
      * What puzzles to skip from season run, even if source file exists. [year => [day]].
@@ -43,6 +43,7 @@ final class AocRunner
         2023 => [23],           // puzzle #23 runs in ~31s
         2024 => [7],            // puzzle #7 runs in ~12s
         2025 => [9],            // puzzle #9 runs in ~20s
+        2026 => [],
     ];
 
     /**
@@ -137,7 +138,7 @@ final class AocRunner
                     continue;
                 }
                 for ($day = 1; $day <= self::MAX_DAYS; ++$day) {
-                    if ($year >= 2025 && $day > self::MAX_DAYS_2025) {
+                    if ($year >= 2025 && $day > self::MAX_DAYS_FROM_2025) {
                         break;
                     }
                     $srcFileName = $this->getSourceName($year, $day);

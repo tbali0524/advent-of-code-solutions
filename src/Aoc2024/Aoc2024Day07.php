@@ -77,6 +77,7 @@ final class Aoc2024Day07 extends SolutionBase
                     $calculation = match ($remaining % 3) {
                         0 => $calculation * $operand,
                         1 => $calculation + $operand,
+                        // @phpstan-ignore match.alwaysTrue
                         2 => intval(strval($calculation) . strval($operand)),
                         // @codeCoverageIgnoreStart
                         default => throw new \Exception('impossible'),

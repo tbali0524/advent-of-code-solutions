@@ -74,6 +74,9 @@ minimum version: ^13.4
         <testsuite name="Aoc2025">
             <file>tests/Aoc2025Test.php</file>
         </testsuite>
+        <testsuite name="Aoc2026">
+            <file>tests/Aoc2026Test.php</file>
+        </testsuite>
     </testsuites>
     <coverage
         disableCodeCoverageIgnore="false"

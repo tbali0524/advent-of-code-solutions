@@ -1,9 +1,9 @@
 # Config for [PHPStan](https://phpstan.org/config-reference).
-# minimum version: ^2.3.0
+# minimum version: ^2.3.7
 
 parameters:
     level: max
-    phpVersion: 80500
+    phpVersion: 80600
     editorUrl: 'vscode://file/%%file%%:%%line%%'
     tmpDir: .tools/phpstan
     reportUnmatchedIgnoredErrors: true

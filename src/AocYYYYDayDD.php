@@ -13,7 +13,7 @@ use TBali\Aoc\SolutionBase;
  */
 final class AocYYYYDayDD extends SolutionBase
 {
-    public const YEAR = 2025;
+    public const YEAR = 2026;
     public const DAY = 0;
     public const TITLE = '';
     public const SOLUTIONS = [0, 0];

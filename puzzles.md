@@ -13,9 +13,10 @@
 |[2021](#2021)|![+](https://img.shields.io/badge/stars%20⭐-50-green)       |
 |[2022](#2022)|![+](https://img.shields.io/badge/stars%20⭐-50-green)       |
 |[2023](#2023)|![+](https://img.shields.io/badge/stars%20⭐-50-green)       |
-|[2024](#2024)|![+](https://img.shields.io/badge/stars%20⭐-50-green)      |
+|[2024](#2024)|![+](https://img.shields.io/badge/stars%20⭐-50-green)       |
 |[2025](#2025)|![+](https://img.shields.io/badge/stars%20⭐-22-yellow)      |
-|__Total__    |![total](https://img.shields.io/badge/stars%20⭐-522-green)  |
+|[2026](#2026)|![+](https://img.shields.io/badge/stars%20⭐-2-yellow)          |
+|__Total__    |![total](https://img.shields.io/badge/stars%20⭐-524-green)  |
 
 ## Puzzles
 
@@ -355,3 +356,9 @@ Hint from `subreddit` was used for Day 14 part 2 (what shape to look for).
 |  p  |2025| 10|Factory                                   |BFS, backtracking                                        |
 |  +  |2025| 11|Reactor                                   |recursion, memoization                                   |
 |  +  |2025| 12|Christmas Tree Farm                       |                                                         |
+
+### 2026
+
+|Done?|Year|Day| Title                                    | Topics                                                  |
+|:---:|----|--:|:-----------------------------------------|:--------------------------------------------------------|
+|  +  |2026|  1|Dusty Shed                                |                                                         |

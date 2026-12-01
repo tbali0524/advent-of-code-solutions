@@ -1,7 +1,7 @@
 # Config for [Mago](https://mago.carthage.software/tools/overview).
 
-version = "1.53"
-php-version = "8.5"
+version = "1.62"
+php-version = "8.6"
 
 [source]
 paths = ["src", "tests"]
@@ -189,6 +189,10 @@ permit = ["@native", "@self", "@layer:core"]
 
 [[guard.perimeter.rules]]
 namespace = "TBali\\Aoc2025\\"
+permit = ["@native", "@self", "@layer:core"]
+
+[[guard.perimeter.rules]]
+namespace = "TBali\\Aoc2026\\"
 permit = ["@native", "@self", "@layer:core"]
 
 [[guard.structural.rules]]

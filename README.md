@@ -1,8 +1,8 @@
 # Advent of Code solutions in PHP by TBali
 
-![php v8.5](https://shields.io/badge/php-8.5-blue?logo=php)
+![php v8.6](https://shields.io/badge/php-8.6-blue?logo=php)
 ![build](https://img.shields.io/github/actions/workflow/status/tbali0524/advent-of-code-solutions/qa.yml)
-![AoC stars](https://img.shields.io/badge/total%20AoC%20⭐-522-green)
+![AoC stars](https://img.shields.io/badge/total%20AoC%20⭐-524-green)
 ![license](https://img.shields.io/github/license/tbali0524/advent-of-code-solutions)
 
 * [AoC website](https://adventofcode.com/)
@@ -100,4 +100,4 @@ The following helper commands are defined in [composer.json](composer.json):
 ### Notes
 
 * The above tools are NOT listed in `composer.json` as dev dependencies. Instead, the commands must be available in the `PATH`. See minimum version requirements in the config files.
-* Currently some dev tools do not run or report depreciations in `php v8.5`. (metrics)
+* Currently some dev tools do not run or report depreciations in `php v8.6`. (metrics)
