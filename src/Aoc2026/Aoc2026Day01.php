@@ -35,7 +35,7 @@ final class Aoc2026Day01 extends SolutionBase
         foreach ($input as $id) {
             $id_counts[$id] = ($id_counts[$id] ?? 0) + 1;
         }
-        // ---------- Part 1 + 2
+        // ---------- Part 1
         $ans1 = 1;
         arsort($id_counts);
         $i = 0;
@@ -46,6 +46,7 @@ final class Aoc2026Day01 extends SolutionBase
                 break;
             }
         }
+        // ---------- Part 2
         $ans2 = 1;
         asort($id_counts);
         $i = 0;

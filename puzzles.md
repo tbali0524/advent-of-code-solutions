@@ -15,8 +15,8 @@
 |[2023](#2023)|![+](https://img.shields.io/badge/stars%20⭐-50-green)       |
 |[2024](#2024)|![+](https://img.shields.io/badge/stars%20⭐-50-green)       |
 |[2025](#2025)|![+](https://img.shields.io/badge/stars%20⭐-22-yellow)      |
-|[2026](#2026)|![+](https://img.shields.io/badge/stars%20⭐-2-yellow)          |
-|__Total__    |![total](https://img.shields.io/badge/stars%20⭐-524-green)  |
+|[2026](#2026)|![+](https://img.shields.io/badge/stars%20⭐-4-yellow)          |
+|__Total__    |![total](https://img.shields.io/badge/stars%20⭐-526-green)  |
 
 ## Puzzles
 
@@ -362,3 +362,14 @@ Hint from `subreddit` was used for Day 14 part 2 (what shape to look for).
 |Done?|Year|Day| Title                                    | Topics                                                  |
 |:---:|----|--:|:-----------------------------------------|:--------------------------------------------------------|
 |  +  |2026|  1|Dusty Shed                                |                                                         |
+|  +  |2026|  2|Fulminating Farmland                      |                                                         |
+|     |2026|  3|                                          |                                                         |
+|     |2026|  4|                                          |                                                         |
+|     |2026|  5|                                          |                                                         |
+|     |2026|  6|                                          |                                                         |
+|     |2026|  7|                                          |                                                         |
+|     |2026|  8|                                          |                                                         |
+|     |2026|  9|                                          |                                                         |
+|     |2026| 10|                                          |                                                         |
+|     |2026| 11|                                          |                                                         |
+|     |2026| 12|                                          |                                                         |
