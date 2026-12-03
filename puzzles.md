@@ -15,8 +15,8 @@
 |[2023](#2023)|![+](https://img.shields.io/badge/stars%20⭐-50-green)       |
 |[2024](#2024)|![+](https://img.shields.io/badge/stars%20⭐-50-green)       |
 |[2025](#2025)|![+](https://img.shields.io/badge/stars%20⭐-22-yellow)      |
-|[2026](#2026)|![+](https://img.shields.io/badge/stars%20⭐-4-yellow)          |
-|__Total__    |![total](https://img.shields.io/badge/stars%20⭐-526-green)  |
+|[2026](#2026)|![+](https://img.shields.io/badge/stars%20⭐-6-yellow)          |
+|__Total__    |![total](https://img.shields.io/badge/stars%20⭐-528-green)  |
 
 ## Puzzles
 
@@ -363,7 +363,7 @@ Hint from `subreddit` was used for Day 14 part 2 (what shape to look for).
 |:---:|----|--:|:-----------------------------------------|:--------------------------------------------------------|
 |  +  |2026|  1|Dusty Shed                                |                                                         |
 |  +  |2026|  2|Fulminating Farmland                      |                                                         |
-|     |2026|  3|                                          |                                                         |
+|  +  |2026|  3|Foggy Forest                              |                                                         |
 |     |2026|  4|                                          |                                                         |
 |     |2026|  5|                                          |                                                         |
 |     |2026|  6|                                          |                                                         |
