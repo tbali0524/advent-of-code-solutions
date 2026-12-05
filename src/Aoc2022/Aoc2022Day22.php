@@ -75,6 +75,7 @@ final class Aoc2022Day22 extends SolutionBase
         $facing = $this->startFacing;
         foreach ($this->moveBys as $idxMove => $moveBy) {
             for ($i = 0; $i < $moveBy; ++$i) {
+                // @phpstan-ignore nullCoalesce.offset
                 [$dx, $dy] = self::DELTA_XY[$facing] ?? throw new \Exception('Impossible');
                 $x1 = $x + $dx;
                 if ($x1 < $this->rowFrom[$y]) {
@@ -109,6 +110,7 @@ final class Aoc2022Day22 extends SolutionBase
                 $cubeY = intdiv($y, $size);
                 $modX = $x % $size;
                 $modY = $y % $size;
+                // @phpstan-ignore nullCoalesce.offset
                 [$dx, $dy] = self::DELTA_XY[$facing] ?? throw new \Exception('Impossible');
                 $x1 = $x + $dx;
                 $y1 = $y + $dy;

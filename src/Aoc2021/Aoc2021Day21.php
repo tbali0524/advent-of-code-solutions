@@ -78,6 +78,7 @@ final class Aoc2021Day21 extends SolutionBase
                 // @phpstan-ignore offsetAccess.notFound
                 $positions[$player] = ($positions[$player] + $sumRoll) % self::MAX_POS;
                 $scores[$player] += $positions[$player] + 1;
+                // @mago-expect analyzer:docblock-type-contradiction
                 if ($scores[$player] >= self::WIN_SCORE_PART1) {
                     $ans1 = $countRolls * $scores[1 - $player];
                     break 2;

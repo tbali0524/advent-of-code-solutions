@@ -56,7 +56,7 @@ use TBali\Aoc2020\SpaceCardRecursiveGame;
  * @coversNothing
  */
 #[RequiresPhp('^8.5')]
-#[RequiresPhpunit('^13.4')]
+#[RequiresPhpunit('^13.5')]
 #[CoversClass(Aoc2020Day01::class)]
 #[CoversClass(Aoc2020Day02::class)]
 #[CoversClass(Aoc2020Day03::class)]

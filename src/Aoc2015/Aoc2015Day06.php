@@ -94,6 +94,7 @@ final class Aoc2015Day06 extends SolutionBase
                 throw new \Exception('Invalid input');
             }
             $b = explode(',', $a[$instructionWords]);
+            // @phpstan-ignore offsetAccess.notFound
             $c = explode(',', $a[2 + $instructionWords]);
             if ((count($b) != 2) or (count($c) != 2) or ($a[1 + $instructionWords] != 'through')) {
                 throw new \Exception('Invalid input');

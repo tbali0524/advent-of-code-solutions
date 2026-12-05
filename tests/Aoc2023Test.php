@@ -62,7 +62,7 @@ use TBali\Aoc2023\Workflow;
  * @coversNothing
  */
 #[RequiresPhp('^8.5')]
-#[RequiresPhpunit('^13.4')]
+#[RequiresPhpunit('^13.5')]
 #[CoversClass(Aoc2023Day01::class)]
 #[CoversClass(Aoc2023Day02::class)]
 #[CoversClass(Aoc2023Day03::class)]

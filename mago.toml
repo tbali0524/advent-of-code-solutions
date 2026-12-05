@@ -1,6 +1,6 @@
 # Config for [Mago](https://mago.carthage.software/tools/overview).
 
-version = "1.62"
+version = "1.64"
 php-version = "8.6"
 
 [source]
@@ -120,11 +120,14 @@ ignore = [
     "property-type-coercion",
     "redundant-comparison",
     "redundant-condition",
+    "redundant-condition-given-docblock-type",
     "redundant-docblock-type",
     "redundant-logical-operation",
     "redundant-null-coalesce",
+    "redundant-type-comparison",
     "reference-to-undefined-variable",
     "template-constraint-violation",
+    "too-few-arguments",
     "undefined-int-array-index",
     "undefined-string-array-index",
 ]

@@ -58,7 +58,6 @@ final class Aoc2016Day17 extends SolutionBase
             [$x, $y, $path] = $q[$readIdx];
             ++$readIdx;
             if (($x == self::MAX_X - 1) and ($y == self::MAX_Y - 1)) {
-                // @phpstan-ignore equal.alwaysTrue
                 if ($ans1 == '') {
                     $ans1 = $path;
                 }

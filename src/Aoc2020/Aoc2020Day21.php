@@ -75,16 +75,22 @@ final class Aoc2020Day21 extends SolutionBase
                 $idIngreds[$idIngred] = true;
             }
             foreach ($recipe[1] as $idAllerg) {
+                // @phpstan-ignore argument.type
                 if (count($this->canComeFrom[$idAllerg] ?? []) == 0) {
                     foreach ($idIngreds as $idIngred => $true) {
+                        // @phpstan-ignore offsetAccess.nonOffsetAccessible,assign.propertyType
                         $this->canComeFrom[$idAllerg][$idIngred] = true;
+                        // @phpstan-ignore offsetAccess.nonOffsetAccessible,assign.propertyType
                         $this->canContain[$idIngred][$idAllerg] = true;
                     }
                 } else {
+                    // @phpstan-ignore argument.type
                     foreach (array_keys($this->canComeFrom[$idAllerg]) as $idIngred) {
                         if (!isset($idIngreds[$idIngred])) {
                             unset(
+                                // @phpstan-ignore assign.propertyType
                                 $this->canComeFrom[$idAllerg][$idIngred],
+                                // @phpstan-ignore assign.propertyType,offsetAccess.nonOffsetAccessible
                                 $this->canContain[$idIngred][$idAllerg]
                             );
                         }
@@ -95,6 +101,7 @@ final class Aoc2020Day21 extends SolutionBase
         $ans1 = 0;
         foreach ($this->recipes as $recipe) {
             foreach ($recipe[0] as $idIngred) {
+                // @phpstan-ignore argument.type
                 if (count($this->canContain[$idIngred] ?? []) == 0) {
                     ++$ans1;
                 }
@@ -108,6 +115,7 @@ final class Aoc2020Day21 extends SolutionBase
             $idBestAllerg = -1;
             $best = PHP_INT_MAX;
             foreach ($remainingAllergs as $idAllerg => $true) {
+                // @phpstan-ignore argument.type
                 $current = count($this->canComeFrom[$idAllerg]);
                 if ($current < $best) {
                     $idBestAllerg = $idAllerg;
@@ -119,6 +127,7 @@ final class Aoc2020Day21 extends SolutionBase
                 throw new \Exception('No solution found');
                 // @codeCoverageIgnoreEnd
             }
+            // @phpstan-ignore argument.type
             $idIngred = array_key_first($this->canComeFrom[$idBestAllerg]);
             $nameIngred = array_search($idIngred, $this->ingredients, true);
             $nameAllerg = array_search($idBestAllerg, $this->allergens, true);
@@ -130,7 +139,7 @@ final class Aoc2020Day21 extends SolutionBase
             $pairs[$nameIngred] = $nameAllerg;
             unset($remainingAllergs[$idBestAllerg]);
             foreach (array_keys($this->canComeFrom) as $idAllerg) {
-                // @phpstan-ignore offsetAccess.invalidOffset
+                // @phpstan-ignore assign.propertyType, offsetAccess.nonOffsetAccessible
                 unset($this->canComeFrom[$idAllerg][$idIngred]);
             }
         }

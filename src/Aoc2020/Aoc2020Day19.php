@@ -66,13 +66,11 @@ final class Aoc2020Day19 extends SolutionBase
         $this->getAllGenerated(42, $maxLen);
         $this->getAllGenerated(31, $maxLen);
         $ans2 = 0;
-        // @phpstan-ignore-next-line
         if ((count($this->generates[42] ?? []) == 0) or (count($this->generates[31] ?? []) == 0)) {
             // @codeCoverageIgnoreStart
             throw new \Exception('No solution found');
             // @codeCoverageIgnoreEnd
         }
-        // @phpstan-ignore deadCode.unreachable
         $len42 = strlen(array_key_first($this->generates[42]));
         $len31 = strlen(array_key_first($this->generates[31]));
         foreach ($this->messages as $message) {

@@ -107,6 +107,7 @@ final class Aoc2023Day05 extends SolutionBase
             }
             $prevRanges = $nextRanges;
         }
+        // @phpstan-ignore ternary.alwaysTrue
         $ans2 = intval(min(array_map(
             static fn (array $a): int => $a[0],
             $nextRanges,
