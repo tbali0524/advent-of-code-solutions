@@ -1,6 +1,6 @@
 # Config for [Mago](https://mago.carthage.software/tools/overview).
 
-version = "1.64"
+version = "1.65"
 php-version = "8.6"
 
 [source]
