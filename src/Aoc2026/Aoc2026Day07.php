@@ -79,10 +79,12 @@ final class Aoc2026Day07 extends SolutionBase
                     $this->references[$loc->id_a] = [];
                 }
                 $this->references[$loc->id_a][] = $loc->id;
+                $this->references[$loc->id_a][] = $loc->id_b;
                 if (!isset($this->references[$loc->id_b])) {
                     $this->references[$loc->id_b] = [];
                 }
                 $this->references[$loc->id_b][] = $loc->id;
+                $this->references[$loc->id_b][] = $loc->id_a;
             } elseif (str_contains($a[1], ' from ')) {
                 $c = explode(' from ', $a[1]);
                 $b = array_map(intval(...), explode(',', $c[0]));
@@ -102,15 +104,6 @@ final class Aoc2026Day07 extends SolutionBase
             }
             $this->locations[$loc->id] = $loc;
         }
-        // ---------- Part 1
-        $loc = $this->locations['SHOVEL'] ?? throw new \Exception('invalid input');
-        $this->locate($loc);
-        $ans1 = $loc->x . ',' . $loc->y;
-        // ---------- Part 2
-        $ans2 = '0';
-        if (count($input) == 8) {
-            return [$ans1, $ans2];
-        }
         foreach (array_keys($this->references) as $id) {
             if (!isset($this->locations[$id])) {
                 $loc = new Location();
@@ -119,14 +112,53 @@ final class Aoc2026Day07 extends SolutionBase
                 $this->locations[$loc->id] = $loc;
             }
         }
-        $loc = $this->locations['X'] ?? throw new \Exception('invalid input');
-        // TODO: not working yet
-        // $this->locate($loc);
-        $ans2 = $loc->x . ',' . $loc->y;
-        return [$ans1, strval($ans2)];
+        foreach (array_keys($this->locations) as $id) {
+            if (!isset($this->references[$id])) {
+                $this->references[$id] = [];
+            }
+        }
+        // ---------- Part 1
+        $loc = $this->locations['SHOVEL'] ?? throw new \Exception('invalid input');
+        $this->locatePart1($loc);
+        $ans1 = $loc->x . ',' . $loc->y;
+        // ---------- Part 2
+        $ans2 = '0';
+        if (count($input) == 8) {
+            return [$ans1, $ans2];
+        }
+        $loc_x = $this->locations['X'] ?? throw new \Exception('invalid input');
+        // TODO does not work
+        while (!$loc_x->known) {
+            $q = [];
+            foreach ($this->locations as $loc) {
+                if (!$loc->known) {
+                    $q[] = $loc;
+                }
+            }
+            $idx_read = 0;
+            while ($idx_read < count($q)) {
+                $loc = $q[$idx_read];
+                ++$idx_read;
+                if ($this->locatePart2($loc)) {
+                    // echo 'deducted ' . $loc->id, PHP_EOL;
+                    foreach ($this->references[$loc->id] as $id_a) {
+                        $loc_a = $this->locations[$id_a] ?? throw new \Exception('invalid input');
+                        if (!$loc_a->known) {
+                            $q[] = $loc_a;
+                        }
+                    }
+                }
+                // @phpstan-ignore if.alwaysFalse
+                if ($loc_x->known) {
+                    break;
+                }
+            }
+        }
+        $ans2 = $loc_x->x . ',' . $loc_x->y;
+        return [$ans1, $ans2];
     }
 
-    private function locate(Location $loc): void
+    private function locatePart1(Location $loc): void
     {
         if ($loc->known) {
             return;
@@ -138,23 +170,50 @@ final class Aoc2026Day07 extends SolutionBase
         if ($loc->type == LocationType::Between) {
             $loc_a = $this->locations[$loc->id_a] ?? throw new \Exception('invalid input');
             $loc_b = $this->locations[$loc->id_b] ?? throw new \Exception('invalid input');
-            $this->locate($loc_a);
-            $this->locate($loc_b);
+            $this->locatePart1($loc_a);
+            $this->locatePart1($loc_b);
             $loc->x = intdiv($loc_a->x + $loc_b->x, 2);
             $loc->y = intdiv($loc_a->y + $loc_b->y, 2);
             $loc->known = true;
         } elseif ($loc->type == LocationType::From) {
             $loc_a = $this->locations[$loc->id_a] ?? throw new \Exception('invalid input');
-            $this->locate($loc_a);
+            $this->locatePart1($loc_a);
             $loc->x = $loc_a->x + $loc->dx;
             $loc->y = $loc_a->y + $loc->dy;
             $loc->known = true;
         } elseif ($loc->type == LocationType::Unknown) {
-            foreach ($this->references[$loc->id] as $id_a) {
-                $loc_a = $this->locations[$id_a] ?? throw new \Exception('invalid input');
-                $this->locate($loc_a);
+            throw new \Exception('impossible in part 1');
+        }
+    }
+
+    private function locatePart2(Location $loc): bool
+    {
+        if ($loc->known) {
+            return true;
+        }
+        if ($loc->type == LocationType::Between) {
+            $loc_a = $this->locations[$loc->id_a] ?? throw new \Exception('invalid input');
+            $loc_b = $this->locations[$loc->id_b] ?? throw new \Exception('invalid input');
+            if (!$loc_a->known || !$loc_b->known) {
+                return false;
             }
-            foreach ($this->references[$loc->id_a] as $id_a) {
+            $loc->x = intdiv($loc_a->x + $loc_b->x, 2);
+            $loc->y = intdiv($loc_a->y + $loc_b->y, 2);
+            $loc->known = true;
+            return true;
+        }
+        if ($loc->type == LocationType::From) {
+            $loc_a = $this->locations[$loc->id_a] ?? throw new \Exception('invalid input');
+            if (!$loc_a->known) {
+                return false;
+            }
+            $loc->x = $loc_a->x + $loc->dx;
+            $loc->y = $loc_a->y + $loc->dy;
+            $loc->known = true;
+            return true;
+        }
+        if ($loc->type == LocationType::Unknown) {
+            foreach ($this->references[$loc->id] as $id_a) {
                 $loc_a = $this->locations[$id_a] ?? throw new \Exception('invalid input');
                 if (!$loc_a->known) {
                     continue;
@@ -164,24 +223,27 @@ final class Aoc2026Day07 extends SolutionBase
                         $loc->x = $loc_a->x - $loc_a->dx;
                         $loc->y = $loc_a->y - $loc_a->dy;
                         $loc->known = true;
-                        break;
+                        return true;
                     }
                 } elseif ($loc_a->type == LocationType::Between) {
                     if ($loc_a->id_a == $loc->id) {
                         $loc_b = $this->locations[$loc_a->id_b] ?? throw new \Exception('invalid input');
-                        $this->locate($loc_b);
                     } elseif ($loc_a->id_b == $loc->id) {
                         $loc_b = $this->locations[$loc_a->id_a] ?? throw new \Exception('invalid input');
                     } else {
                         continue;
                     }
+                    if (!$loc_b->known) {
+                        return false;
+                    }
                     $loc->x = $loc_a->x + ($loc_a->x - $loc_b->x);
                     $loc->y = $loc_a->y + ($loc_a->y - $loc_b->y);
                     $loc->known = true;
-                    break;
+                    return true;
                 }
             }
         }
+        return false;
     }
 }
 

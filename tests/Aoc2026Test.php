@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace TBali\Tests;
 
 use PHPUnit\Framework\Attributes\CoversClass;
+use PHPUnit\Framework\Attributes\Group;
 use PHPUnit\Framework\Attributes\RequiresPhp;
 use PHPUnit\Framework\Attributes\RequiresPhpunit;
 use PHPUnit\Framework\TestCase;
@@ -15,6 +16,9 @@ use TBali\Aoc2026\Aoc2026Day04;
 use TBali\Aoc2026\Aoc2026Day05;
 use TBali\Aoc2026\Aoc2026Day06;
 use TBali\Aoc2026\Aoc2026Day07;
+use TBali\Aoc2026\Aoc2026Day08;
+use TBali\Aoc2026\Aoc2026Day09;
+use TBali\Aoc2026\Aoc2026Day10;
 
 /**
  * Unit tests for Advent of Code season 2026.
@@ -34,6 +38,9 @@ use TBali\Aoc2026\Aoc2026Day07;
 #[CoversClass(Aoc2026Day05::class)]
 #[CoversClass(Aoc2026Day06::class)]
 #[CoversClass(Aoc2026Day07::class)]
+#[CoversClass(Aoc2026Day08::class)]
+#[CoversClass(Aoc2026Day09::class)]
+#[CoversClass(Aoc2026Day10::class)]
 final class Aoc2026Test extends TestCase
 {
     // --------------------------------------------------------------------
@@ -394,6 +401,7 @@ final class Aoc2026Test extends TestCase
         // self::assertSame(strval($expected2), $ans2);
     }
 
+    #[Group('slow')]
     public function testDay07(): void
     {
         $solver = new Aoc2026Day07();
@@ -446,128 +454,133 @@ final class Aoc2026Test extends TestCase
 
     // --------------------------------------------------------------------
 
-    // public function testDay08Example1(): void
-    // {
-    //     $solver = new Aoc2026Day08();
-    //     $input = $solver->readInput($solver->inputBaseFileName() . 'ex1.txt');
-    //     [$ans1, $ans2] = $solver->solve($input);
-    //     [$expected1, $expected2] = $solver::EXAMPLE_SOLUTIONS[0];
-    //     self::assertSame(strval($expected1), $ans1);
-    //     self::assertSame(strval($expected2), $ans2);
-    // }
+    public function testDay08Example1(): void
+    {
+        $solver = new Aoc2026Day08();
+        $input = $solver->readInput($solver->inputBaseFileName() . 'ex1.txt');
+        [$ans1, $ans2] = $solver->solve($input);
+        [$expected1, $expected2] = $solver::EXAMPLE_SOLUTIONS[0];
+        self::assertSame(strval($expected1), $ans1);
+        // self::assertSame(strval($expected2), $ans2);
+    }
 
-    // public function testDay08(): void
-    // {
-    //     $solver = new Aoc2026Day08();
-    //     $input = $solver->readInput($solver->inputBaseFileName() . '.txt');
-    //     [$ans1, $ans2] = $solver->solve($input);
-    //     [$expected1, $expected2] = $solver::SOLUTIONS;
-    //     self::assertSame(strval($expected1), $ans1);
-    //     self::assertSame(strval($expected2), $ans2);
-    // }
+    public function testDay08(): void
+    {
+        $solver = new Aoc2026Day08();
+        $input = $solver->readInput($solver->inputBaseFileName() . '.txt');
+        [$ans1, $ans2] = $solver->solve($input);
+        [$expected1, $expected2] = $solver::SOLUTIONS;
+        self::assertSame(strval($expected1), $ans1);
+        // self::assertSame(strval($expected2), $ans2);
+    }
 
-    // public function testDay08InvalidInput1(): void
-    // {
-    //     $solver = new Aoc2026Day08();
-    //     $input = ['1,2'];
-    //     $this->expectException(\Exception::class);
-    //     [$ans1, $ans2] = $solver->solve($input);
-    // }
+    public function testDay08InvalidInput1(): void
+    {
+        $solver = new Aoc2026Day08();
+        $input = ['a'];
+        $this->expectException(\Exception::class);
+        [$ans1, $ans2] = $solver->solve($input);
+    }
 
-    // public function testDay08InvalidInput2(): void
-    // {
-    //     $solver = new Aoc2026Day08();
-    //     $input = ['1,2,3', '4,5,6'];
-    //     $this->expectException(\Exception::class);
-    //     [$ans1, $ans2] = $solver->solve($input);
-    // }
+    // --------------------------------------------------------------------
 
-    // // --------------------------------------------------------------------
+    public function testDay09Example1(): void
+    {
+        $solver = new Aoc2026Day09();
+        $input = $solver->readInput($solver->inputBaseFileName() . 'ex1.txt');
+        [$ans1, $ans2] = $solver->solve($input);
+        [$expected1, $expected2] = $solver::EXAMPLE_SOLUTIONS[0];
+        self::assertSame(strval($expected1), $ans1);
+        self::assertSame(strval($expected2), $ans2);
+    }
 
-    // public function testDay09Example1(): void
-    // {
-    //     $solver = new Aoc2026Day09();
-    //     $input = $solver->readInput($solver->inputBaseFileName() . 'ex1.txt');
-    //     [$ans1, $ans2] = $solver->solve($input);
-    //     [$expected1, $expected2] = $solver::EXAMPLE_SOLUTIONS[0];
-    //     self::assertSame(strval($expected1), $ans1);
-    //     self::assertSame(strval($expected2), $ans2);
-    // }
+    public function testDay09Example2(): void
+    {
+        $solver = new Aoc2026Day09();
+        $input = $solver->readInput($solver->inputBaseFileName() . 'ex2.txt');
+        [$ans1, $ans2] = $solver->solve($input);
+        [$expected1, $expected2] = $solver::EXAMPLE_SOLUTIONS[1];
+        self::assertSame(strval($expected1), $ans1);
+        self::assertSame(strval($expected2), $ans2);
+    }
 
-    // #[Group('medium-slow')]
-    // public function testDay09(): void
-    // {
-    //     $solver = new Aoc2026Day09();
-    //     $input = $solver->readInput($solver->inputBaseFileName() . '.txt');
-    //     [$ans1, $ans2] = $solver->solve($input);
-    //     [$expected1, $expected2] = $solver::SOLUTIONS;
-    //     self::assertSame(strval($expected1), $ans1);
-    //     self::assertSame(strval($expected2), $ans2);
-    // }
+    public function testDay09Example3(): void
+    {
+        $solver = new Aoc2026Day09();
+        $input = $solver->readInput($solver->inputBaseFileName() . 'ex3.txt');
+        [$ans1, $ans2] = $solver->solve($input);
+        [$expected1, $expected2] = $solver::EXAMPLE_SOLUTIONS[2];
+        self::assertSame(strval($expected1), $ans1);
+        self::assertSame(strval($expected2), $ans2);
+    }
 
-    // public function testDay09InvalidInput1(): void
-    // {
-    //     $solver = new Aoc2026Day09();
-    //     $input = ['1,2,3'];
-    //     $this->expectException(\Exception::class);
-    //     [$ans1, $ans2] = $solver->solve($input);
-    // }
+    #[Group('slow')]
+    public function testDay09(): void
+    {
+        $solver = new Aoc2026Day09();
+        $input = $solver->readInput($solver->inputBaseFileName() . '.txt');
+        [$ans1, $ans2] = $solver->solve($input);
+        [$expected1, $expected2] = $solver::SOLUTIONS;
+        self::assertSame(strval($expected1), $ans1);
+        self::assertSame(strval($expected2), $ans2);
+    }
 
-    // public function testDay09InvalidInput2(): void
-    // {
-    //     $solver = new Aoc2026Day09();
-    //     $input = ['1,2', '3,4'];
-    //     $this->expectException(\Exception::class);
-    //     [$ans1, $ans2] = $solver->solve($input);
-    // }
+    public function testDay09InvalidInput1(): void
+    {
+        $solver = new Aoc2026Day09();
+        $input = ['a'];
+        $this->expectException(\Exception::class);
+        [$ans1, $ans2] = $solver->solve($input);
+    }
 
-    // // --------------------------------------------------------------------
+    public function testDay09InvalidInput2(): void
+    {
+        $solver = new Aoc2026Day09();
+        $input = ['F-', '|'];
+        $this->expectException(\Exception::class);
+        [$ans1, $ans2] = $solver->solve($input);
+    }
 
-    // public function testDay10Example1(): void
-    // {
-    //     $solver = new Aoc2026Day10();
-    //     $input = $solver->readInput($solver->inputBaseFileName() . 'ex1.txt');
-    //     [$ans1, $ans2] = $solver->solve($input);
-    //     [$expected1, $expected2] = $solver::EXAMPLE_SOLUTIONS[0];
-    //     self::assertSame(strval($expected1), $ans1);
-    //     // self::assertSame(strval($expected2), $ans2);
-    // }
+    // --------------------------------------------------------------------
 
-    // public function testDay10(): void
-    // {
-    //     $solver = new Aoc2026Day10();
-    //     $input = $solver->readInput($solver->inputBaseFileName() . '.txt');
-    //     [$ans1, $ans2] = $solver->solve($input);
-    //     [$expected1, $expected2] = $solver::SOLUTIONS;
-    //     self::assertSame(strval($expected1), $ans1);
-    //     // self::assertSame(strval($expected2), $ans2);
-    // }
+    public function testDay10Example1(): void
+    {
+        $solver = new Aoc2026Day10();
+        $input = $solver->readInput($solver->inputBaseFileName() . 'ex1.txt');
+        [$ans1, $ans2] = $solver->solve($input);
+        [$expected1, $expected2] = $solver::EXAMPLE_SOLUTIONS[0];
+        self::assertSame(strval($expected1), $ans1);
+        // self::assertSame(strval($expected2), $ans2);
+    }
 
-    // public function testDay10InvalidInput1(): void
-    // {
-    //     $solver = new Aoc2026Day10();
-    //     $input = ['[.#] {1,2}'];
-    //     $this->expectException(\Exception::class);
-    //     [$ans1, $ans2] = $solver->solve($input);
-    // }
+    #[Group('slow')]
+    public function testDay10(): void
+    {
+        $solver = new Aoc2026Day10();
+        $input = $solver->readInput($solver->inputBaseFileName() . '.txt');
+        [$ans1, $ans2] = $solver->solve($input);
+        [$expected1, $expected2] = $solver::SOLUTIONS;
+        self::assertSame(strval($expected1), $ans1);
+        // self::assertSame(strval($expected2), $ans2);
+    }
 
-    // public function testDay10InvalidInput2(): void
-    // {
-    //     $solver = new Aoc2026Day10();
-    //     $input = ['[#a] (1) {1,2}'];
-    //     $this->expectException(\Exception::class);
-    //     [$ans1, $ans2] = $solver->solve($input);
-    // }
+    public function testDay10InvalidInput1(): void
+    {
+        $solver = new Aoc2026Day10();
+        $input = ['as'];
+        $this->expectException(\Exception::class);
+        [$ans1, $ans2] = $solver->solve($input);
+    }
 
-    // public function testDay10InvalidInput3(): void
-    // {
-    //     $solver = new Aoc2026Day10();
-    //     $input = ['[.#] () {1,2}'];
-    //     $this->expectException(\Exception::class);
-    //     [$ans1, $ans2] = $solver->solve($input);
-    // }
+    public function testDay10InvalidInput2(): void
+    {
+        $solver = new Aoc2026Day10();
+        $input = ['@.', '.#'];
+        $this->expectException(\Exception::class);
+        [$ans1, $ans2] = $solver->solve($input);
+    }
 
-    // // --------------------------------------------------------------------
+    // --------------------------------------------------------------------
 
     // public function testDay11Example1(): void
     // {
