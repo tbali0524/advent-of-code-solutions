@@ -15,8 +15,8 @@
 |[2023](#2023)|![+](https://img.shields.io/badge/stars%20⭐-50-green)       |
 |[2024](#2024)|![+](https://img.shields.io/badge/stars%20⭐-50-green)       |
 |[2025](#2025)|![+](https://img.shields.io/badge/stars%20⭐-22-yellow)      |
-|[2026](#2026)|![+](https://img.shields.io/badge/stars%20⭐-15-yellow)          |
-|__Total__    |![total](https://img.shields.io/badge/stars%20⭐-537-green)  |
+|[2026](#2026)|![+](https://img.shields.io/badge/stars%20⭐-16-yellow)          |
+|__Total__    |![total](https://img.shields.io/badge/stars%20⭐-538-green)  |
 
 ## Puzzles
 
@@ -371,5 +371,5 @@ Hint from `subreddit` was used for Day 14 part 2 (what shape to look for).
 |  1  |2026|  8|Word Pass                                 |                                                         |
 |  1  |2026|  9|Peaceful Parlor                           |                                                         |
 |  1  |2026| 10|Icy Expanse                               |                                                         |
-|     |2026| 11|                                          |                                                         |
-|     |2026| 12|                                          |                                                         |
+|  1  |2026| 11|Sprawling Warehouse                       |                                                         |
+|     |2026| 12|Unfathomable Workshop                     |                                                         |

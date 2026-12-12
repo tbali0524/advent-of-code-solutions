@@ -105,6 +105,7 @@ final class Aoc2026Day10 extends SolutionBase
             $visited = [$hash => true];
             $q = [[$xs, $ys, 0]];
             $idx_read = 0;
+            // echo 'region #' . $idx_region . '; robots: ' . count($starts[$idx_region]), PHP_EOL;
             while ($idx_read < count($q)) {
                 [$xs, $ys, $steps] = $q[$idx_read];
                 ++$idx_read;
@@ -119,6 +120,7 @@ final class Aoc2026Day10 extends SolutionBase
                     }
                 }
                 if ($is_ok) {
+                    // echo $steps, PHP_EOL;
                     $ans2 *= $steps;
                     break;
                 }

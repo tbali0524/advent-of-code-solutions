@@ -25,6 +25,8 @@ final class Aoc2026Day09 extends SolutionBase
     private int $max_y = 0;
     private int $count_remaining = 0;
 
+    private int $best = 0;
+
     /**
      * Solve both parts of the puzzle for a given input, without IO.
      *
@@ -77,6 +79,7 @@ final class Aoc2026Day09 extends SolutionBase
         }
         $ans1 = $this->getPrintTime();
         // ---------- Part 2
+        $this->best = $this->count_remaining;
         $this->backtrack();
         $ans2 = $this->getPrintTime();
         return [strval($ans1), strval($ans2)];
@@ -187,6 +190,10 @@ final class Aoc2026Day09 extends SolutionBase
     // top left corner must be prefilled with 'F', backtracking starts from there (dir = up as it will turn right)
     private function backtrack(int $x = 0, int $y = 0, int $dir = 1): bool
     {
+        if ($this->count_remaining < $this->best) {
+            $this->best = $this->count_remaining;
+            // echo $this->best, PHP_EOL;
+        }
         while (true) {
             $dir = $this->getNewDir($x, $y, $dir);
             // left, up, right, down
